@@ -39,7 +39,7 @@ jobs:
             # pull-request-validation.yml. cargo-generate is installed via the
             # cargo-binstall fallback; install-action passes github.token to it.
             - name: Install cargo-generate, nextest, cargo-shear and typos
-              uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+              uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
               with:
                   tool: cargo-generate@0.26.0,cargo-nextest@0.9.152,cargo-shear@1.14.1,typos@1.52.2
 
