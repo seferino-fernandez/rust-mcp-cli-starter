@@ -39,15 +39,15 @@ jobs:
             # pull-request-validation.yml. cargo-generate is installed via the
             # cargo-binstall fallback; install-action passes github.token to it.
             - name: Install cargo-generate, nextest, cargo-shear and typos
-              uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+              uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
               with:
-                  tool: cargo-generate@0.26.0,cargo-nextest@0.9.152,cargo-shear@1.14.1,typos@1.52.2
+                  tool: cargo-generate@0.26.1,cargo-nextest@0.9.154,cargo-shear@1.14.1,typos@1.53.0
 
             - name: Install tombi
-              uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
+              uses: tombi-toml/setup-tombi@7354b83f5c3d7844eec6f38bfa48100a554fec52 # v1.12.6
 
             - name: Install ast-grep
-              run: npm install --global @ast-grep/cli@0.51.3
+              run: npm install --global @ast-grep/cli@0.51.4
 
             # The generated project runs cargo-deny through
             # EmbarkStudios/cargo-deny-action, a container action that cannot
@@ -55,7 +55,7 @@ jobs:
             - name: Install cargo-deny
               run: |
                   curl --proto '=https' --tlsv1.2 -sSfL \
-                      https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.0/cargo-deny-0.22.0-x86_64-unknown-linux-musl.tar.gz \
+                      https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz \
                       | tar -xz -C "$HOME/.cargo/bin" --strip-components=1 --wildcards '*/cargo-deny'
 
             # Generate outside the checkout, otherwise cargo-generate adds the

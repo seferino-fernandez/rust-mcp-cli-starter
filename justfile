@@ -28,7 +28,7 @@ mutants-diff:
 
 # Fail on code clones introduced since origin/main (needs Node.js)
 dupes:
-	npx --yes jscpd@5.4.3 --baseline-from-ref origin/main --fail-on-new-clones=0 crates
+	npx --yes jscpd@5.4.4 --baseline-from-ref origin/main --fail-on-new-clones=0 crates
 
 # Run all tests: full feature matrix, default features, and doctests
 test:

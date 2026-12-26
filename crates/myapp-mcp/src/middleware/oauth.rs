@@ -28,7 +28,7 @@ pub(crate) struct OAuthMiddlewareState {
 /// authentication mode inserts them.
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 4 log events are 28 of the 33, the hand-written branching only 5"
+    reason = "each tracing event macro scores 5: its 4 log events are 20 of the 25, the hand-written branching only 5"
 )]
 pub(crate) async fn oauth_bearer_auth(
     State(state): State<OAuthMiddlewareState>,

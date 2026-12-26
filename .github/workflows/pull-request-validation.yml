@@ -32,9 +32,9 @@ jobs:
               run: rustup toolchain install
 
             - name: Install cargo nextest
-              uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+              uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
               with:
-                  tool: cargo-nextest@0.9.152
+                  tool: cargo-nextest@0.9.154
 
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
@@ -86,7 +86,7 @@ jobs:
               uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
 
             - name: Install cargo shear
-              uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+              uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
               with:
                   tool: cargo-shear@1.14.1
 
@@ -103,7 +103,7 @@ jobs:
               uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
 
             - name: Install tombi
-              uses: tombi-toml/setup-tombi@8b065414db3c89093b6300c6910167ffe30cd621 # v1.12.0
+              uses: tombi-toml/setup-tombi@7354b83f5c3d7844eec6f38bfa48100a554fec52 # v1.12.6
 
             - name: Check TOML formatting
               run: tombi format --check
@@ -112,7 +112,7 @@ jobs:
               run: tombi lint --error-on-warnings
 
             - name: Install ast-grep
-              run: npm install --global @ast-grep/cli@0.51.3
+              run: npm install --global @ast-grep/cli@0.51.4
 
             - name: Run ast-grep rules
               run: ast-grep scan --format github
@@ -131,4 +131,4 @@ jobs:
                   fetch-depth: 0
 
             - name: Check for new clones
-              run: npx --yes jscpd@5.4.3 --baseline-from-ref "origin/${{ github.base_ref }}" --fail-on-new-clones=0 crates
+              run: npx --yes jscpd@5.4.4 --baseline-from-ref "origin/${{ github.base_ref }}" --fail-on-new-clones=0 crates

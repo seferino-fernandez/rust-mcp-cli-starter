@@ -4,11 +4,13 @@
 //! serializes a value once and masks every credential it can find in it.
 //! String values under credential-like keys, the user information after a
 //! `//`, and credentials in free text all become
-//! [`MASKED_VALUE`](crate::secret::MASKED_VALUE).
-//! [`redact_text`](crate::redact::redact_text) applies the free-text rules to
+//! [`MASKED_VALUE`].
+//! [`redact_text`] applies the free-text rules to
 //! one string, and [`ApiClient::redact`] also masks the exact secrets the
 //! client holds, such as its API key. Redaction does not zero the original
 //! allocation.
+//!
+//! [`ApiClient::redact`]: crate::ApiClient::redact
 
 use std::borrow::Cow;
 use std::marker::PhantomData;

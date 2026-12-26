@@ -17,7 +17,7 @@ pub(crate) struct StaticAuthToken(pub SecretDigest);
 /// otherwise.
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 3 log events are 21 of the 23, the hand-written branching only 2"
+    reason = "each tracing event macro scores 5: its 3 log events are 15 of the 17, the hand-written branching only 2"
 )]
 pub(crate) async fn static_bearer_auth(
     State(expected): State<StaticAuthToken>,

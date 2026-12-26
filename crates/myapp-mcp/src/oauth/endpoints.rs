@@ -241,7 +241,7 @@ fn granted_scopes(scope: Option<&str>) -> Vec<String> {
 /// not deserialize is a JSON 400 that does not echo it.
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 4 log events are 28 of the 31, the hand-written branching only 3"
+    reason = "each tracing event macro scores 5: its 4 log events are 20 of the 23, the hand-written branching only 3"
 )]
 pub(crate) async fn approve(
     State(state): State<Arc<OAuthEndpointState>>,
@@ -473,10 +473,6 @@ fn pin_backoff_response(remaining: Duration) -> Response {
 /// `POST /oauth/token`: handles token exchange (`authorization_code`) and
 /// token refresh (`refresh_token`) grant types. A form that does not
 /// deserialize is a JSON 400 that does not echo it.
-#[expect(
-    clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 2 log events are 14 of the 16, the hand-written branching only 2"
-)]
 pub(crate) async fn token(
     State(state): State<Arc<OAuthEndpointState>>,
     req: Result<Form<TokenRequest>, FormRejection>,
@@ -505,7 +501,7 @@ pub(crate) async fn token(
 
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 6 log events are 42 of the 45, the hand-written branching only 3"
+    reason = "each tracing event macro scores 5: its 6 log events are 30 of the 33, the hand-written branching only 3"
 )]
 fn handle_code_exchange(state: &OAuthEndpointState, req: &TokenRequest) -> Response {
     tracing::debug!(client_id = %req.client_id, "Exchanging authorization code for tokens");
@@ -559,7 +555,7 @@ fn handle_code_exchange(state: &OAuthEndpointState, req: &TokenRequest) -> Respo
 /// token and gets the same body as an unknown token.
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 5 log events are 35 of the 38, the hand-written branching only 3"
+    reason = "each tracing event macro scores 5: its 5 log events are 25 of the 28, the hand-written branching only 3"
 )]
 fn handle_refresh(state: &OAuthEndpointState, req: &TokenRequest) -> Response {
     tracing::debug!("Refreshing access token");
@@ -637,7 +633,7 @@ fn token_error(error: &str, description: &str) -> Response {
 /// `invalid_client_metadata` that does not echo the body.
 #[expect(
     clippy::cognitive_complexity,
-    reason = "each tracing event macro scores 7: its 6 log events are 42 of the 44, the hand-written branching only 2"
+    reason = "each tracing event macro scores 5: its 6 log events are 30 of the 32, the hand-written branching only 2"
 )]
 pub(crate) async fn register(
     State(state): State<Arc<OAuthEndpointState>>,

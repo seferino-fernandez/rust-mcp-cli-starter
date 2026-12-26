@@ -1,7 +1,7 @@
 //! Error types for the `myapp-core` crate.
 //!
-//! All fallible operations return [`Error`] through the crate-level
-//! [`Result`] alias. [`Error::public_message`] is the one
+//! All fallible operations return [`Error`](enum@Error) through the crate-level
+//! [`Result`](crate::Result) alias. [`Error::public_message`] is the one
 //! policy for what a CLI user or an MCP client may see.
 
 use std::borrow::Cow;
