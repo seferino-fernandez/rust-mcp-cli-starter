@@ -39,12 +39,12 @@ jobs:
             # pull-request-validation.yml. cargo-generate is installed via the
             # cargo-binstall fallback; install-action passes github.token to it.
             - name: Install cargo-generate, nextest, cargo-shear and typos
-              uses: taiki-e/install-action@22bcfa50df7492e061fabef284e558f934ac863e # v2.91.9
+              uses: taiki-e/install-action@b36b4e6350e00acc48a8ae693c5e5a637a0b4786 # v2.91.11
               with:
                   tool: cargo-generate@0.26.1,cargo-nextest@0.9.154,cargo-shear@1.14.1,typos@1.53.0
 
             - name: Install tombi
-              uses: tombi-toml/setup-tombi@7354b83f5c3d7844eec6f38bfa48100a554fec52 # v1.12.6
+              uses: tombi-toml/setup-tombi@1cd2f60b4e033414a25b2312bcd359c40fc7a679 # v1.12.10
 
             - name: Install ast-grep
               run: npm install --global @ast-grep/cli@0.51.4
